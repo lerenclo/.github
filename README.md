@@ -151,20 +151,6 @@ integrations · **Core** holds framework-free business logic · **Postgres** is 
 
 ---
 
-## 📸 Screenshots
-
-> _Add product-page, checkout, and admin screenshots here._
-
-<div align="center">
-
-| Storefront | Product page | Admin |
-|:---:|:---:|:---:|
-| _coming soon_ | _coming soon_ | _coming soon_ |
-
-</div>
-
----
-
 <div align="center">
 
 **[🌐 lerenclo.com](https://lerenclo.com)**
