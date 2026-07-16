@@ -4,8 +4,8 @@
 
 ### Mobile-first fashion e-commerce, built from scratch
 
-A full-stack storefront **and** admin platform for a Ukrainian women's clothing brand —
-designed for an audience that shops from Instagram &amp; TikTok, on a phone, one thumb at a time.
+A full-stack, mobile-first online store for women's clothing, built for the Ukrainian market —
+**Nova Poshta** delivery, **WayForPay** payments, and marketplace-grade product media.
 
 [![Live](https://img.shields.io/badge/live-lerenclo.com-1a1814?style=for-the-badge)](https://lerenclo.com)
 &nbsp;
@@ -35,18 +35,17 @@ designed for an audience that shops from Instagram &amp; TikTok, on a phone, one
 
 ## ✨ What it is
 
-**leren.clo** is a bespoke e-commerce platform — no Shopify, no WooCommerce — powering a
-women's fashion brand end to end: from the customer browsing a dress on their phone to the
-manager printing a Nova Poshta waybill from the admin panel.
-
-Everything is **bilingual (Ukrainian 🇺🇦 / English)**, **mobile-first**, and tuned for the
-brand's real traffic: social-media shoppers on iPhones over spotty mobile data.
+**leren.clo** is a custom-built online store for women's clothing, made for the Ukrainian
+market — no Shopify or WooCommerce underneath. It's fully **bilingual (Ukrainian 🇺🇦 / English)**
+and **mobile-first**, built for customers who arrive from Instagram &amp; TikTok and shop from
+their phones: **Nova Poshta** delivery, **WayForPay** payments, and **marketplace-grade product
+media**.
 
 <div align="center">
 
-| 🛍️ Storefront | 🎛️ Admin | 🚚 Operations |
+| 🛍️ Shopping | 🚚 Delivery | 💳 Payments |
 |:---:|:---:|:---:|
-| Editorial, fast, SEO-tuned | Full catalog & order control | Delivery, payments, notifications |
+| Editorial, fast, SEO-tuned | Nova Poshta &amp; international | Card, Apple/Google Pay, COD |
 
 </div>
 
@@ -72,24 +71,12 @@ brand's real traffic: social-media shoppers on iPhones over spotty mobile data.
 - **SEO built in** — SSR, `Product` / `Organization` / `WebSite` structured data, sitemap,
   OG/Twitter cards, and Core-Web-Vitals-minded image loading.
 
-## 🎛️ Admin panel
-
-A complete, phone-usable back office — the brand is run entirely from it:
-
-- **Catalog** — products, variants, categories, media managers, size charts, materials.
-- **Orders** — status pipeline, Nova Poshta TTN assignment, filters &amp; counters, customer contacts.
-- **Customers, promo codes, reviews moderation, CMS policy pages, site settings.**
-- **Team &amp; roles** — granular per-section permissions, plus a full **audit log**.
-- **Analytics** dashboard and an in-app **diagnostics log** viewer.
-- **Security** — Argon2 password hashing, **TOTP 2-factor auth**, JWT sessions, rate limiting,
-  and bot-fingerprint capture on orders.
-
 ## 🚚 Operations &amp; integrations
 
 - **Nova Poshta API** — city/warehouse lookup, waybill tracking, and an automatic
   status-sync poller (shipped → delivered / returned) so staff never poll by hand.
 - **WayForPay** — hosted card payments with webhook reconciliation.
-- **Email** — branded transactional emails (order placed, order shipped with a track button).
+- **Email** — styled transactional emails (order placed, order shipped with a track button).
 - **Telegram** — instant new-order notifications to staff.
 
 ---
@@ -116,8 +103,8 @@ Things I'm proud of under the hood:
 
 ```mermaid
 flowchart LR
-    U["📱 Shopper / Manager"] -->|HTTPS| E["nginx + Cloudflare · TLS edge"]
-    E -->|"/*"| W["Next.js 15 · App Router<br/>Storefront + Admin UI"]
+    U["📱 Shopper"] -->|HTTPS| E["nginx + Cloudflare · TLS edge"]
+    E -->|"/*"| W["Next.js 15 · App Router<br/>Storefront"]
     E -->|"/api/*"| A["Express + TypeScript<br/>REST API"]
     W -->|SSR data| A
     A --> C["@core · domain & data layer"]
@@ -130,8 +117,8 @@ flowchart LR
 
 <div align="center">
 
-**Frontend** renders the storefront &amp; admin · **API** owns auth, catalog, checkout &amp;
-integrations · **Core** holds framework-free business logic · **Postgres** is the single source of truth.
+**Frontend** renders the storefront · **API** owns catalog, checkout &amp; integrations ·
+**Core** holds framework-free business logic · **Postgres** is the single source of truth.
 
 </div>
 
