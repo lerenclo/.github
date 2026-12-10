@@ -15,10 +15,10 @@ A full-stack, mobile-first online store for women's clothing, built for the Ukra
 
 <br/>
 
-![Next.js](https://img.shields.io/badge/Next.js%2015-000?logo=next.js&logoColor=fff)
-![React](https://img.shields.io/badge/React%2019-20232a?logo=react&logoColor=61dafb)
+![Next.js](https://img.shields.io/badge/Next.js-000?logo=next.js&logoColor=fff)
+![React](https://img.shields.io/badge/React-20232a?logo=react&logoColor=61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=fff)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20v4-38bdf8?logo=tailwindcss&logoColor=fff)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-38bdf8?logo=tailwindcss&logoColor=fff)
 ![Express](https://img.shields.io/badge/Express-000?logo=express&logoColor=fff)
 ![Prisma](https://img.shields.io/badge/Prisma-2d3748?logo=prisma&logoColor=fff)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?logo=postgresql&logoColor=fff)
@@ -124,7 +124,7 @@ Things I'm proud of under the hood:
 ```mermaid
 flowchart LR
     U["📱 Shopper"] -->|HTTPS| E["nginx + Cloudflare · TLS edge"]
-    E -->|"/*"| W["Next.js 15 · App Router<br/>Storefront"]
+    E -->|"/*"| W["Next.js · App Router<br/>Storefront"]
     E -->|"/api/*"| A["Express + TypeScript<br/>REST API"]
     W -->|SSR data| A
     A --> C["@core · domain & data layer"]
@@ -150,7 +150,7 @@ flowchart LR
 
 | Layer | Technology |
 |---|---|
-| **Frontend** | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Zustand |
+| **Frontend** | Next.js (App Router), React, TypeScript, Tailwind CSS, Zustand |
 | **Backend** | Node.js, Express, TypeScript, Zod |
 | **Data** | PostgreSQL, Prisma ORM |
 | **Media** | sharp (WebP), ffmpeg (posters), Puppeteer (PDF) |
