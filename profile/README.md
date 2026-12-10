@@ -67,7 +67,11 @@ media**.
   optional prepayment.
 - **Public order tracking** — a non-enumerable tokenized page with a live status stepper wired
   to real Nova Poshta tracking.
-- **Customer reviews** with photo uploads, **promo codes**, and **PDF gift certificates**.
+- **Customer reviews** with photo uploads.
+- **Promo codes** — site-wide or limited to chosen products; an influencer link
+  (`?promo=CODE`) applies the code at checkout by itself.
+- **Gift certificates with a balance** — a PDF certificate that can be spent in parts
+  across several orders.
 - **SEO built in** — SSR, `Product` / `Organization` / `WebSite` structured data, sitemap,
   OG/Twitter cards, and Core-Web-Vitals-minded image loading.
 
@@ -78,6 +82,17 @@ media**.
 - **WayForPay** — hosted card payments with webhook reconciliation.
 - **Email** — styled transactional emails (order placed, order shipped with a track button).
 - **Telegram** — instant new-order notifications to staff.
+- **Sitniks CRM** — every confirmed order is copied into the CRM automatically; the
+  catalogue is mirrored there by SKU, and failed pushes are retried in the background.
+- **Meta Pixel + Conversions API** — purchases are reported from the browser and from the
+  server with a shared event id, so each sale is counted once; loaded only after the
+  visitor's **cookie consent**.
+
+## 🤖 Product assistant
+
+- Staff drop in photos, videos, screenshots or text — or just **forward a supplier's posts to
+  the shop's Telegram bot** — and the assistant groups them into ready product drafts.
+- Drafts are refined **by text or voice**, then turned into a product in one click.
 
 ---
 
@@ -93,6 +108,10 @@ Things I'm proud of under the hood:
   (multi-MB phone photos → tens of KB on screen).
 - **🎬 Server-side video posters** — ffmpeg extracts a real thumbnail from every uploaded clip.
 - **🧾 PDF gift certificates** — rendered headlessly with Puppeteer.
+- **📊 Deduplicated ad tracking** — browser pixel and server-side events share one id, and
+  customer identifiers leave the server only as SHA-256 hashes.
+- **🔗 Self-healing CRM sync** — orders reference CRM product variations that are created on
+  demand, with a sweeper that retries anything the CRM refused.
 - **🔁 Background sync** — an in-process poller advances order state from live carrier tracking.
 - **🧱 Clean monorepo** — a framework-free domain/data **core** package that the HTTP API
   consumes, keeping business logic out of the transport layer.
@@ -113,6 +132,8 @@ flowchart LR
     A -.-> PAY["WayForPay"]
     A -.-> TG["Telegram"]
     A -.-> MAIL["Email / SMTP"]
+    A -.-> CRM["Sitniks CRM"]
+    A -.-> META["Meta Conversions API"]
 ```
 
 <div align="center">
@@ -133,7 +154,7 @@ flowchart LR
 | **Data** | PostgreSQL, Prisma ORM |
 | **Media** | sharp (WebP), ffmpeg (posters), Puppeteer (PDF) |
 | **Auth &amp; security** | Argon2, TOTP 2FA (speakeasy), JWT, Helmet, rate limiting |
-| **Integrations** | Nova Poshta, WayForPay, Nodemailer, Telegram |
+| **Integrations** | Nova Poshta, WayForPay, Nodemailer, Telegram, Sitniks CRM, Meta Pixel & Conversions API |
 | **Infra** | Single VPS · nginx · Cloudflare · Let's Encrypt |
 
 ---
