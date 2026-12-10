@@ -84,9 +84,10 @@ media**.
 - **Telegram** — instant new-order notifications to staff.
 - **Sitniks CRM** — every confirmed order is copied into the CRM automatically; the
   catalogue is mirrored there by SKU, and failed pushes are retried in the background.
-- **Meta Pixel + Conversions API** — purchases are reported from the browser and from the
-  server with a shared event id, so each sale is counted once; loaded only after the
-  visitor's **cookie consent**.
+- **Google Analytics + Meta Pixel** — loaded only after the visitor's **cookie consent**,
+  and switched off again if the visitor changes their mind.
+- **Meta Conversions API** — purchases are reported from the browser and from the server
+  with a shared event id, so each sale is counted once.
 
 ## 🤖 Product assistant
 
@@ -154,7 +155,7 @@ flowchart LR
 | **Data** | PostgreSQL, Prisma ORM |
 | **Media** | sharp (WebP), ffmpeg (posters), Puppeteer (PDF) |
 | **Auth &amp; security** | Argon2, TOTP 2FA (speakeasy), JWT, Helmet, rate limiting |
-| **Integrations** | Nova Poshta, WayForPay, Nodemailer, Telegram, Sitniks CRM, Meta Pixel & Conversions API |
+| **Integrations** | Nova Poshta, WayForPay, Nodemailer, Telegram, Sitniks CRM, Google Analytics, Meta Pixel & Conversions API |
 | **Infra** | Single VPS · nginx · Cloudflare · Let's Encrypt |
 
 ---
